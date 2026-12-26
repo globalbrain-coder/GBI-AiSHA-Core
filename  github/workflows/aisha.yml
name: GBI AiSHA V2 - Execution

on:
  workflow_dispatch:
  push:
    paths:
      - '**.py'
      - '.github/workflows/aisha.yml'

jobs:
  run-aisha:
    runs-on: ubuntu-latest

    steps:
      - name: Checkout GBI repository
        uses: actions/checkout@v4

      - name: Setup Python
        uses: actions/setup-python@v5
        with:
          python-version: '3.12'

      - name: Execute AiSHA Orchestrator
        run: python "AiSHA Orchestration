@@ -1,0 +1,25 @@
+
+name: GBI AiSHA V2 - Execution
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.py'
+      - '.github/workflows/aisha.yml'
+
+jobs:
+  run-aisha:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout GBI repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute AiSHA Orchestrator
+        run: python "AiSHA Orchestration.py"
